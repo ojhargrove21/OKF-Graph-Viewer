@@ -1,0 +1,16 @@
+{
+  "name": "okf-graph-editor",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Local OKF Markdown graph editor with vendored Cytoscape dependencies.",
+  "scripts": {
+    "vendor": "node scripts/vendor-from-npm.js"
+  },
+  "dependencies": {
+    "cytoscape": "3.30.2",
+    "layout-base": "2.0.1",
+    "cose-base": "2.2.0",
+    "cytoscape-fcose": "2.2.0",
+    "cytoscape-edgehandles": "4.0.1"
+  }
+}

@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; img-src 'self' data:; object-src 'none'; base-uri 'none';">
+  <title>OKF Graph Editor</title>
+  <link rel="stylesheet" href="css/app.css" />
+
+  <script src="vendor/cytoscape.min.js"></script>
+  <script src="vendor/layout-base.js"></script>
+  <script src="vendor/cose-base.js"></script>
+  <script src="vendor/cytoscape-fcose.js"></script>
+  <script src="vendor/cytoscape-edgehandles.min.js"></script>
+</head>
+
+<body>
+<div id="app">
+  <header>
+    <h1>OKF Graph Editor</h1>
+    <button id="openBtn" class="primary">Open OKF Folder</button>
+    <button id="refreshBtn">Refresh</button>
+    <button id="fitBtn">Fit</button>
+    <span id="status">Open a folder to begin.</span>
+  </header>
+
+  <aside id="left">
+    <div class="section">
+      <h2>Search / Filter</h2>
+      <input id="searchBox" placeholder="Search files, folders, tags..." />
+      <div class="row">
+        <select id="folderFilter">
+          <option value="">All folders</option>
+        </select>
+      </div>
+      <div class="row">
+        <button id="clearFilterBtn">Clear</button>
+        <button id="showAllBtn">Show All</button>
+      </div>
+      <p class="hint">Click nodes to select. Ctrl-click two .md nodes, then create a link.</p>
+    </div>
+
+    <div class="section">
+      <h2>Link Markdown Files</h2>
+      <div id="selectedText" class="small">No Markdown files selected.</div>
+<input id="linkTypeInput" placeholder="Relationship type, e.g. Uses, Depends On, Related" />
+
+<textarea id="linkContextInput"
+          placeholder="Context text around this link, e.g. Uses this service to validate rider entries."></textarea>
+
+      <div class="row">
+        <button id="createLinkBtn" class="primary">Create Link A → B</button>
+      </div>
+      <div class="row">
+        <button id="createBacklinkBtn">Create Both Ways</button>
+      </div>
+      <p class="hint">Writes links like <span class="kbd">(folder/subfolder/test3.md)</span>.</p>
+    </div>
+
+    <div class="section">
+      <h2>Create Note</h2>
+      <input id="newNoteName" placeholder="New note name.md" />
+      <div class="row">
+        <select id="newNoteFolder"></select>
+      </div>
+      <textarea id="newNoteBody" placeholder="Type the note body here..."></textarea>
+      <button id="newNoteBtn">Create Note</button>
+    </div>
+
+    <div class="section">
+      <h2>Visible Files</h2>
+      <div id="list"></div>
+    </div>
+
+    <div class="section">
+      <h2>Legend</h2>
+      <span class="badge">Blue = folder</span>
+      <span class="badge">Purple = file</span>
+      <span class="badge">Green = tag</span>
+      <span class="badge">Yellow outline = selected</span>
+    </div>
+  </aside>
+
+  <main id="cy"></main>
+
+  <aside id="right">
+    <div class="section">
+      <h2>Details</h2>
+      <div id="details" class="small">Select a node or edge.</div>
+    </div>
+
+    <div class="section">
+      <h2>Metadata</h2>
+      <textarea id="metadataBox" readonly></textarea>
+      <div class="row">
+        <button id="copyMetaBtn">Copy Metadata</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Backlinks</h2>
+      <div id="backlinks" class="small">Select a Markdown file.</div>
+    </div>
+
+    
+  </aside>
+</div>
+
+<div id="tooltip"></div>
+<div id="contextMenu"></div>
+
+<script src="js/state.js"></script>
+<script src="js/util.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/filesystem.js"></script>
+<script src="js/graph-data.js"></script>
+<script src="js/graph-view.js"></script>
+<script src="js/linking.js"></script>
+<script src="js/notes.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
